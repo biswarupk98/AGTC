@@ -74,7 +74,7 @@ def train(opt):
 
     if opt.resume is not None:
         print('Resume training from' + opt.resume)
-        checkpoint = torch.load(opt.resume)
+        checkpoint = torch.load(opt.resume, weights_only=False)
         model.load_state_dict(checkpoint['model_state_dict'])
         optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
         epoch_0 = checkpoint['epoch'] + 1

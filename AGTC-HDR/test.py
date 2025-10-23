@@ -32,7 +32,7 @@ def parse_args():
 def load_pretrained(path, N_iter, input_dim):
     model = RPCA_Net(N_iter=N_iter, tensor_num_channels=input_dim)
     model = model.cuda()
-    checkpoint = torch.load(path)
+    checkpoint = torch.load(path, weights_only=False)
     model.load_state_dict(checkpoint['model_state_dict'])
     model.eval()
     return model

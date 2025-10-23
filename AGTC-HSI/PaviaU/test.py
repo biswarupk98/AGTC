@@ -12,7 +12,7 @@ from main_net import RPCA_Net
 def load_pretrained(path, N_iter, input_dim):
     model = RPCA_Net(N_iter=N_iter, tensor_num_channels=input_dim)
     model = model.cuda()
-    checkpoint = torch.load(path)
+    checkpoint = torch.load(path, weights_only=False)
     model.load_state_dict(checkpoint['model_state_dict'])
     model.eval()
     return model
@@ -40,7 +40,9 @@ def create_images(ckpt_path, N_iter, input_dim):
     w_grid = np.array(w_grid, dtype=np.uint16)
     h_grid = np.array(h_grid, dtype=np.uint16)
 
-    f = h5py.File('PaviaU_test.mat', 'r')
+    # Get script directory for relative paths
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    f = h5py.File(os.path.join(script_dir, 'PaviaU_test.mat'), 'r')
     reader = f.get('Nmsi')
     data = torch.from_numpy(np.array(reader).astype('float32'))
     reader = f.get('mask')
@@ -75,7 +77,10 @@ def create_images(ckpt_path, N_iter, input_dim):
     np.save('Pavia-AGTC.npy', HSI)
 
 if __name__ == '__main__':
-    
-    create_images(ckpt_path='./Weight/AGTC-Pavia.pth', N_iter=10, input_dim=103)
+    # Get script directory for relative paths
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    ckpt_path = os.path.join(script_dir, 'Weight', 'AGTC-Pavia.pth')
+
+    create_images(ckpt_path=ckpt_path, N_iter=10, input_dim=103)
 
     print('Done')
